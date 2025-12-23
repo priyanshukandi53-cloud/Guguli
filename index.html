@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(120deg,#fbc2eb,#a6c1ee);
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.screen{
+  display:none;
+  text-align:center;
+  max-width:700px;
+  padding:30px;
+  animation:slide 1.2s ease;
+}
+
+.active{display:block;}
+
+p{
+  font-size:23px;
+  color:#fff;
+  line-height:1.7;
+  text-shadow:0 2px 6px rgba(0,0,0,0.3);
+}
+
+button{
+  margin-top:30px;
+  padding:14px 40px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:#fff;
+  color:#ff5e8e;
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(0,0,0,0.2);
+}
+
+img{
+  max-width:260px;
+  border-radius:25px;
+  margin:20px 0;
+  box-shadow:0 0 30px rgba(255,255,255,0.7);
+}
+
+@keyframes slide{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* FLOWERS */
+.flower{
+  position:absolute;
+  font-size:24px;
+  animation:fall 8s linear infinite;
+  opacity:0.8;
+}
+
+@keyframes fall{
+  from{transform:translateY(-10vh);}
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen active">
+  <p>🔒 Scan to unlock</p>
+  <button onclick="next()">Start</button>
+</div>
+
+<div class="screen">
+  <p>Pratyasha,<br>
+  tum meri zindagi mein<br>
+  ek soft si roshni bankar aayi ho ✨</p>
+  <button onclick="next()">Next</button>
+</div>
+
+<div class="screen">
+  <p>Jab duniya heavy lagti hai,<br>
+  tumhari ek smile sab halka kar deti hai 😊</p>
+  <button onclick="next()">Next</button>
+</div>
+
+<div class="screen">
+  <p>Tumhari muskaan mere liye medicine hai,<br>
+  bina bole kaam kar jaati hai 💖</p>
+  <button onclick="next()">Next</button>
+</div>
+
+<div class="screen">
+  <p>Main perfect nahi hoon,<br>
+  par tum meri life ka<br>
+  sabse khoobsurat part ho 🌸</p>
+  <button onclick="next()">Next</button>
+</div>
+
+<div class="screen">
+  <img src="her.jpg">
+  <p>Is chehre ko dekh kar<br>
+  dil apne aap shaant ho jaata hai 💕</p>
+  <button onclick="next()">Next</button>
+</div>
+
+<div class="screen">
+  <p>Tum zyada bolti nahi,<br>
+  par tumhari presence hi kaafi hoti hai 🌙</p>
+  <button onclick="next()">Next</button>
+</div>
+
+<div class="screen">
+  <p>Aaj jo bhi hoon,<br>
+  usmein tumhari thodi si roshni zaroor hai ✨</p>
+  <button onclick="next()">Next</button>
+</div>
+
+<div class="screen">
+  <p>Bas itna kehna tha…<br>
+  tum meri zindagi ka<br>
+  sabse pyara ehsaas ho ❤️</p>
+</div>
+
+<script>
+let i=0;
+const screens=document.querySelectorAll(".screen");
+
+function next(){
+  screens[i].classList.remove("active");
+  i++;
+  if(i<screens.length){
+    screens[i].classList.add("active");
+    flowers();
+  }
+}
+
+function flowers(){
+  for(let j=0;j<6;j++){
+    let f=document.createElement("div");
+    f.className="flower";
+    f.innerText="🌸";
+    f.style.left=Math.random()*100+"vw";
+    f.style.animationDuration=(5+Math.random()*4)+"s";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),9000);
+  }
+}
+
+const q=new URLSearchParams(window.location.search);
+if(q.get("key")!=="pratyasha"){
+  document.body.innerHTML="<h1 style='color:white'>🔒 Scan to unlock</h1>";
+}
+</script>
+
+</body>
+</html>
